@@ -1,0 +1,1415 @@
+{
+  "source": "https://huggingface.co/datasets/MedOtter/CTPelvic1K (mirror of Zenodo 10.5281/zenodo.4588403)",
+  "license": "CC BY 4.0 (verified against the live Zenodo record and the HF dataset card, 2026-12-22)",
+  "note": "CLINIC + CLINIC-metal subset only -- the only part of CTPelvic1K where both images and masks are covered by the Zenodo CC BY 4.0 grant.",
+  "n_images": 117,
+  "n_masks": 117,
+  "images": [
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0001",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0001_data.nii.gz",
+      "size": 81457937
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0002",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0002_data.nii.gz",
+      "size": 93043220
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0003",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0003_data.nii.gz",
+      "size": 82497034
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0004",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0004_data.nii.gz",
+      "size": 115487095
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0005",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0005_data.nii.gz",
+      "size": 104935364
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0006",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0006_data.nii.gz",
+      "size": 62578618
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0007",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0007_data.nii.gz",
+      "size": 91195143
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0008",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0008_data.nii.gz",
+      "size": 82298144
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0009",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0009_data.nii.gz",
+      "size": 85949800
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0010",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0010_data.nii.gz",
+      "size": 79637431
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0011",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0011_data.nii.gz",
+      "size": 87937114
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0012",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0012_data.nii.gz",
+      "size": 69650757
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0013",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0013_data.nii.gz",
+      "size": 69928555
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0014",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0014_data.nii.gz",
+      "size": 82537541
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0015",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0015_data.nii.gz",
+      "size": 80389506
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0016",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0016_data.nii.gz",
+      "size": 84806806
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0017",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0017_data.nii.gz",
+      "size": 85170713
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0018",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0018_data.nii.gz",
+      "size": 87748798
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0019",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0019_data.nii.gz",
+      "size": 122573513
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0020",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0020_data.nii.gz",
+      "size": 85588614
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0021",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0021_data.nii.gz",
+      "size": 80094323
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0022",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0022_data.nii.gz",
+      "size": 83533564
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0023",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0023_data.nii.gz",
+      "size": 87754861
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0024",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0024_data.nii.gz",
+      "size": 86324012
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0025",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0025_data.nii.gz",
+      "size": 107537653
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0026",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0026_data.nii.gz",
+      "size": 81717448
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0027",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0027_data.nii.gz",
+      "size": 85785115
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0028",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0028_data.nii.gz",
+      "size": 87598286
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0029",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0029_data.nii.gz",
+      "size": 88032385
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0030",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0030_data.nii.gz",
+      "size": 82613287
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0031",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0031_data.nii.gz",
+      "size": 91525571
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0032",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0032_data.nii.gz",
+      "size": 76525694
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0033",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0033_data.nii.gz",
+      "size": 102506720
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0034",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0034_data.nii.gz",
+      "size": 95282525
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0035",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0035_data.nii.gz",
+      "size": 80940768
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0036",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0036_data.nii.gz",
+      "size": 117616698
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0037",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0037_data.nii.gz",
+      "size": 72098566
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0038",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0038_data.nii.gz",
+      "size": 79318329
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0039",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0039_data.nii.gz",
+      "size": 77989025
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0040",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0040_data.nii.gz",
+      "size": 78648951
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0041",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0041_data.nii.gz",
+      "size": 119072777
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0042",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0042_data.nii.gz",
+      "size": 81783290
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0043",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0043_data.nii.gz",
+      "size": 86169019
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0044",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0044_data.nii.gz",
+      "size": 80311329
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0045",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0045_data.nii.gz",
+      "size": 81714489
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0046",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0046_data.nii.gz",
+      "size": 77683403
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0047",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0047_data.nii.gz",
+      "size": 84106421
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0048",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0048_data.nii.gz",
+      "size": 81547565
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0049",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0049_data.nii.gz",
+      "size": 70973886
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0050",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0050_data.nii.gz",
+      "size": 83728176
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0051",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0051_data.nii.gz",
+      "size": 75020418
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0052",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0052_data.nii.gz",
+      "size": 101912849
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0053",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0053_data.nii.gz",
+      "size": 79992490
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0054",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0054_data.nii.gz",
+      "size": 85323483
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0055",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0055_data.nii.gz",
+      "size": 81339486
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0056",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0056_data.nii.gz",
+      "size": 83431194
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0057",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0057_data.nii.gz",
+      "size": 84559635
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0058",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0058_data.nii.gz",
+      "size": 85252345
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0059",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0059_data.nii.gz",
+      "size": 78774036
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0060",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0060_data.nii.gz",
+      "size": 112614015
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0061",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0061_data.nii.gz",
+      "size": 100455915
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0062",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0062_data.nii.gz",
+      "size": 72900507
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0063",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0063_data.nii.gz",
+      "size": 78361258
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0064",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0064_data.nii.gz",
+      "size": 76878900
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0065",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0065_data.nii.gz",
+      "size": 89285771
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0066",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0066_data.nii.gz",
+      "size": 72957818
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0067",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0067_data.nii.gz",
+      "size": 69336497
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0068",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0068_data.nii.gz",
+      "size": 78340712
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0069",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0069_data.nii.gz",
+      "size": 87369256
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0070",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0070_data.nii.gz",
+      "size": 69964089
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0071",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0071_data.nii.gz",
+      "size": 82956811
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0072",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0072_data.nii.gz",
+      "size": 97582166
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0073",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0073_data.nii.gz",
+      "size": 80858953
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0074",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0074_data.nii.gz",
+      "size": 104798341
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0075",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0075_data.nii.gz",
+      "size": 122051297
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0076",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0076_data.nii.gz",
+      "size": 79936616
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0077",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0077_data.nii.gz",
+      "size": 77348436
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0078",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0078_data.nii.gz",
+      "size": 82363550
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0079",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0079_data.nii.gz",
+      "size": 82582654
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0080",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0080_data.nii.gz",
+      "size": 86147874
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0081",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0081_data.nii.gz",
+      "size": 72251767
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0082",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0082_data.nii.gz",
+      "size": 89472566
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0083",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0083_data.nii.gz",
+      "size": 73659958
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0084",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0084_data.nii.gz",
+      "size": 82355538
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0085",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0085_data.nii.gz",
+      "size": 82857987
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0086",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0086_data.nii.gz",
+      "size": 76788914
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0087",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0087_data.nii.gz",
+      "size": 82302395
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0088",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0088_data.nii.gz",
+      "size": 75521440
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0089",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0089_data.nii.gz",
+      "size": 86786476
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0090",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0090_data.nii.gz",
+      "size": 83803638
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0091",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0091_data.nii.gz",
+      "size": 75201904
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0092",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0092_data.nii.gz",
+      "size": 81687093
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0093",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0093_data.nii.gz",
+      "size": 124178601
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0094",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0094_data.nii.gz",
+      "size": 94283882
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0095",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0095_data.nii.gz",
+      "size": 72543852
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0096",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0096_data.nii.gz",
+      "size": 81582605
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0097",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0097_data.nii.gz",
+      "size": 68902858
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0098",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0098_data.nii.gz",
+      "size": 83744140
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0099",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0099_data.nii.gz",
+      "size": 73938252
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0100",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0100_data.nii.gz",
+      "size": 115385842
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0101",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0101_data.nii.gz",
+      "size": 72655550
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0102",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0102_data.nii.gz",
+      "size": 76657519
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0103",
+      "remote_path": "CTPelvic1K_dataset6_data/dataset6_CLINIC_0103_data.nii.gz",
+      "size": 112019404
+    },
+    {
+      "subset": "CLINIC_metal",
+      "case_id": "CLINIC_metal_0000",
+      "remote_path": "CTPelvic1K_dataset7_data/dataset7_CLINIC_metal_0000_data.nii.gz",
+      "size": 85058202
+    },
+    {
+      "subset": "CLINIC_metal",
+      "case_id": "CLINIC_metal_0001",
+      "remote_path": "CTPelvic1K_dataset7_data/dataset7_CLINIC_metal_0001_data.nii.gz",
+      "size": 76727516
+    },
+    {
+      "subset": "CLINIC_metal",
+      "case_id": "CLINIC_metal_0002",
+      "remote_path": "CTPelvic1K_dataset7_data/dataset7_CLINIC_metal_0002_data.nii.gz",
+      "size": 77478102
+    },
+    {
+      "subset": "CLINIC_metal",
+      "case_id": "CLINIC_metal_0003",
+      "remote_path": "CTPelvic1K_dataset7_data/dataset7_CLINIC_metal_0003_data.nii.gz",
+      "size": 83978878
+    },
+    {
+      "subset": "CLINIC_metal",
+      "case_id": "CLINIC_metal_0004",
+      "remote_path": "CTPelvic1K_dataset7_data/dataset7_CLINIC_metal_0004_data.nii.gz",
+      "size": 82138721
+    },
+    {
+      "subset": "CLINIC_metal",
+      "case_id": "CLINIC_metal_0005",
+      "remote_path": "CTPelvic1K_dataset7_data/dataset7_CLINIC_metal_0005_data.nii.gz",
+      "size": 62696414
+    },
+    {
+      "subset": "CLINIC_metal",
+      "case_id": "CLINIC_metal_0006",
+      "remote_path": "CTPelvic1K_dataset7_data/dataset7_CLINIC_metal_0006_data.nii.gz",
+      "size": 73839505
+    },
+    {
+      "subset": "CLINIC_metal",
+      "case_id": "CLINIC_metal_0007",
+      "remote_path": "CTPelvic1K_dataset7_data/dataset7_CLINIC_metal_0007_data.nii.gz",
+      "size": 82324607
+    },
+    {
+      "subset": "CLINIC_metal",
+      "case_id": "CLINIC_metal_0008",
+      "remote_path": "CTPelvic1K_dataset7_data/dataset7_CLINIC_metal_0008_data.nii.gz",
+      "size": 65167302
+    },
+    {
+      "subset": "CLINIC_metal",
+      "case_id": "CLINIC_metal_0009",
+      "remote_path": "CTPelvic1K_dataset7_data/dataset7_CLINIC_metal_0009_data.nii.gz",
+      "size": 56809965
+    },
+    {
+      "subset": "CLINIC_metal",
+      "case_id": "CLINIC_metal_0010",
+      "remote_path": "CTPelvic1K_dataset7_data/dataset7_CLINIC_metal_0010_data.nii.gz",
+      "size": 82248725
+    },
+    {
+      "subset": "CLINIC_metal",
+      "case_id": "CLINIC_metal_0011",
+      "remote_path": "CTPelvic1K_dataset7_data/dataset7_CLINIC_metal_0011_data.nii.gz",
+      "size": 90079499
+    },
+    {
+      "subset": "CLINIC_metal",
+      "case_id": "CLINIC_metal_0012",
+      "remote_path": "CTPelvic1K_dataset7_data/dataset7_CLINIC_metal_0012_data.nii.gz",
+      "size": 84774209
+    },
+    {
+      "subset": "CLINIC_metal",
+      "case_id": "CLINIC_metal_0013",
+      "remote_path": "CTPelvic1K_dataset7_data/dataset7_CLINIC_metal_0013_data.nii.gz",
+      "size": 122459250
+    }
+  ],
+  "masks": [
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0001",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0001_mask_4label.nii.gz",
+      "size": 393442
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0002",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0002_mask_4label.nii.gz",
+      "size": 365243
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0003",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0003_mask_4label.nii.gz",
+      "size": 395339
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0004",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0004_mask_4label.nii.gz",
+      "size": 423022
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0005",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0005_mask_4label.nii.gz",
+      "size": 377061
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0006",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0006_mask_4label.nii.gz",
+      "size": 338620
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0007",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0007_mask_4label.nii.gz",
+      "size": 443377
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0008",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0008_mask_4label.nii.gz",
+      "size": 336451
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0009",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0009_mask_4label.nii.gz",
+      "size": 413433
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0010",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0010_mask_4label.nii.gz",
+      "size": 357604
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0011",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0011_mask_4label.nii.gz",
+      "size": 382285
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0012",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0012_mask_4label.nii.gz",
+      "size": 337443
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0013",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0013_mask_4label.nii.gz",
+      "size": 326723
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0014",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0014_mask_4label.nii.gz",
+      "size": 357977
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0015",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0015_mask_4label.nii.gz",
+      "size": 339932
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0016",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0016_mask_4label.nii.gz",
+      "size": 398140
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0017",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0017_mask_4label.nii.gz",
+      "size": 368020
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0018",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0018_mask_4label.nii.gz",
+      "size": 402729
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0019",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0019_mask_4label.nii.gz",
+      "size": 437663
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0020",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0020_mask_4label.nii.gz",
+      "size": 418358
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0021",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0021_mask_4label.nii.gz",
+      "size": 402281
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0022",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0022_mask_4label.nii.gz",
+      "size": 397554
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0023",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0023_mask_4label.nii.gz",
+      "size": 404780
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0024",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0024_mask_4label.nii.gz",
+      "size": 427467
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0025",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0025_mask_4label.nii.gz",
+      "size": 417256
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0026",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0026_mask_4label.nii.gz",
+      "size": 381336
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0027",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0027_mask_4label.nii.gz",
+      "size": 397395
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0028",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0028_mask_4label.nii.gz",
+      "size": 399785
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0029",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0029_mask_4label.nii.gz",
+      "size": 447368
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0030",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0030_mask_4label.nii.gz",
+      "size": 374542
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0031",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0031_mask_4label.nii.gz",
+      "size": 419465
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0032",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0032_mask_4label.nii.gz",
+      "size": 433762
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0033",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0033_mask_4label.nii.gz",
+      "size": 405215
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0034",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0034_mask_4label.nii.gz",
+      "size": 432176
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0035",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0035_mask_4label.nii.gz",
+      "size": 385402
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0036",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0036_mask_4label.nii.gz",
+      "size": 430779
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0037",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0037_mask_4label.nii.gz",
+      "size": 355376
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0038",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0038_mask_4label.nii.gz",
+      "size": 363744
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0039",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0039_mask_4label.nii.gz",
+      "size": 355783
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0040",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0040_mask_4label.nii.gz",
+      "size": 408030
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0041",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0041_mask_4label.nii.gz",
+      "size": 427923
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0042",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0042_mask_4label.nii.gz",
+      "size": 384395
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0043",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0043_mask_4label.nii.gz",
+      "size": 373369
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0044",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0044_mask_4label.nii.gz",
+      "size": 400698
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0045",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0045_mask_4label.nii.gz",
+      "size": 455307
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0046",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0046_mask_4label.nii.gz",
+      "size": 372701
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0047",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0047_mask_4label.nii.gz",
+      "size": 357852
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0048",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0048_mask_4label.nii.gz",
+      "size": 389328
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0049",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0049_mask_4label.nii.gz",
+      "size": 317534
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0050",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0050_mask_4label.nii.gz",
+      "size": 366182
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0051",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0051_mask_4label.nii.gz",
+      "size": 405702
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0052",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0052_mask_4label.nii.gz",
+      "size": 376920
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0053",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0053_mask_4label.nii.gz",
+      "size": 406267
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0054",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0054_mask_4label.nii.gz",
+      "size": 407815
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0055",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0055_mask_4label.nii.gz",
+      "size": 356707
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0056",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0056_mask_4label.nii.gz",
+      "size": 375811
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0057",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0057_mask_4label.nii.gz",
+      "size": 434632
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0058",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0058_mask_4label.nii.gz",
+      "size": 406685
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0059",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0059_mask_4label.nii.gz",
+      "size": 420427
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0060",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0060_mask_4label.nii.gz",
+      "size": 405631
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0061",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0061_mask_4label.nii.gz",
+      "size": 379632
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0062",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0062_mask_4label.nii.gz",
+      "size": 352488
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0063",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0063_mask_4label.nii.gz",
+      "size": 359865
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0064",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0064_mask_4label.nii.gz",
+      "size": 399415
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0065",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0065_mask_4label.nii.gz",
+      "size": 336349
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0066",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0066_mask_4label.nii.gz",
+      "size": 367971
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0067",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0067_mask_4label.nii.gz",
+      "size": 335142
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0068",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0068_mask_4label.nii.gz",
+      "size": 337341
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0069",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0069_mask_4label.nii.gz",
+      "size": 397178
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0070",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0070_mask_4label.nii.gz",
+      "size": 395425
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0071",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0071_mask_4label.nii.gz",
+      "size": 427041
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0072",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0072_mask_4label.nii.gz",
+      "size": 347377
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0073",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0073_mask_4label.nii.gz",
+      "size": 373183
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0074",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0074_mask_4label.nii.gz",
+      "size": 415192
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0075",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0075_mask_4label.nii.gz",
+      "size": 430332
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0076",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0076_mask_4label.nii.gz",
+      "size": 400070
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0077",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0077_mask_4label.nii.gz",
+      "size": 363420
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0078",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0078_mask_4label.nii.gz",
+      "size": 425159
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0079",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0079_mask_4label.nii.gz",
+      "size": 394289
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0080",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0080_mask_4label.nii.gz",
+      "size": 390519
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0081",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0081_mask_4label.nii.gz",
+      "size": 371655
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0082",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0082_mask_4label.nii.gz",
+      "size": 401801
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0083",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0083_mask_4label.nii.gz",
+      "size": 389996
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0084",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0084_mask_4label.nii.gz",
+      "size": 390538
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0085",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0085_mask_4label.nii.gz",
+      "size": 377586
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0086",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0086_mask_4label.nii.gz",
+      "size": 440104
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0087",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0087_mask_4label.nii.gz",
+      "size": 389768
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0088",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0088_mask_4label.nii.gz",
+      "size": 371768
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0089",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0089_mask_4label.nii.gz",
+      "size": 432725
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0090",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0090_mask_4label.nii.gz",
+      "size": 382706
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0091",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0091_mask_4label.nii.gz",
+      "size": 325201
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0092",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0092_mask_4label.nii.gz",
+      "size": 430612
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0093",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0093_mask_4label.nii.gz",
+      "size": 416046
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0094",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0094_mask_4label.nii.gz",
+      "size": 416745
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0095",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0095_mask_4label.nii.gz",
+      "size": 344774
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0096",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0096_mask_4label.nii.gz",
+      "size": 425346
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0097",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0097_mask_4label.nii.gz",
+      "size": 299907
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0098",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0098_mask_4label.nii.gz",
+      "size": 428653
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0099",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0099_mask_4label.nii.gz",
+      "size": 399889
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0100",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0100_mask_4label.nii.gz",
+      "size": 445647
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0101",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0101_mask_4label.nii.gz",
+      "size": 322145
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0102",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0102_mask_4label.nii.gz",
+      "size": 343820
+    },
+    {
+      "subset": "CLINIC",
+      "case_id": "CLINIC_0103",
+      "remote_path": "CTPelvic1K_dataset6_Anonymized_mask/dataset6_CLINIC_0103_mask_4label.nii.gz",
+      "size": 453513
+    },
+    {
+      "subset": "CLINIC_metal",
+      "case_id": "CLINIC_metal_0000",
+      "remote_path": "CTPelvic1K_dataset7_mask/CLINIC_metal_0000_mask_4label.nii.gz",
+      "size": 421655
+    },
+    {
+      "subset": "CLINIC_metal",
+      "case_id": "CLINIC_metal_0001",
+      "remote_path": "CTPelvic1K_dataset7_mask/CLINIC_metal_0001_mask_4label.nii.gz",
+      "size": 377249
+    },
+    {
+      "subset": "CLINIC_metal",
+      "case_id": "CLINIC_metal_0002",
+      "remote_path": "CTPelvic1K_dataset7_mask/CLINIC_metal_0002_mask_4label.nii.gz",
+      "size": 375867
+    },
+    {
+      "subset": "CLINIC_metal",
+      "case_id": "CLINIC_metal_0003",
+      "remote_path": "CTPelvic1K_dataset7_mask/CLINIC_metal_0003_mask_4label.nii.gz",
+      "size": 415020
+    },
+    {
+      "subset": "CLINIC_metal",
+      "case_id": "CLINIC_metal_0004",
+      "remote_path": "CTPelvic1K_dataset7_mask/CLINIC_metal_0004_mask_4label.nii.gz",
+      "size": 406138
+    },
+    {
+      "subset": "CLINIC_metal",
+      "case_id": "CLINIC_metal_0005",
+      "remote_path": "CTPelvic1K_dataset7_mask/CLINIC_metal_0005_mask_4label.nii.gz",
+      "size": 318584
+    },
+    {
+      "subset": "CLINIC_metal",
+      "case_id": "CLINIC_metal_0006",
+      "remote_path": "CTPelvic1K_dataset7_mask/CLINIC_metal_0006_mask_4label.nii.gz",
+      "size": 360051
+    },
+    {
+      "subset": "CLINIC_metal",
+      "case_id": "CLINIC_metal_0007",
+      "remote_path": "CTPelvic1K_dataset7_mask/CLINIC_metal_0007_mask_4label.nii.gz",
+      "size": 434881
+    },
+    {
+      "subset": "CLINIC_metal",
+      "case_id": "CLINIC_metal_0008",
+      "remote_path": "CTPelvic1K_dataset7_mask/CLINIC_metal_0008_mask_4label.nii.gz",
+      "size": 373674
+    },
+    {
+      "subset": "CLINIC_metal",
+      "case_id": "CLINIC_metal_0009",
+      "remote_path": "CTPelvic1K_dataset7_mask/CLINIC_metal_0009_mask_4label.nii.gz",
+      "size": 416332
+    },
+    {
+      "subset": "CLINIC_metal",
+      "case_id": "CLINIC_metal_0010",
+      "remote_path": "CTPelvic1K_dataset7_mask/CLINIC_metal_0010_mask_4label.nii.gz",
+      "size": 412618
+    },
+    {
+      "subset": "CLINIC_metal",
+      "case_id": "CLINIC_metal_0011",
+      "remote_path": "CTPelvic1K_dataset7_mask/CLINIC_metal_0011_mask_4label.nii.gz",
+      "size": 390566
+    },
+    {
+      "subset": "CLINIC_metal",
+      "case_id": "CLINIC_metal_0012",
+      "remote_path": "CTPelvic1K_dataset7_mask/CLINIC_metal_0012_mask_4label.nii.gz",
+      "size": 427539
+    },
+    {
+      "subset": "CLINIC_metal",
+      "case_id": "CLINIC_metal_0013",
+      "remote_path": "CTPelvic1K_dataset7_mask/CLINIC_metal_0013_mask_4label.nii.gz",
+      "size": 452611
+    }
+  ]
+}

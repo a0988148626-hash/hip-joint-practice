@@ -1,0 +1,16 @@
+# Python 虛擬環境
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# 下載的原始 CT 影像與遮罩（CTPelvic1K CLINIC/CLINIC-metal，9+GB）——可由
+# scripts/download_ctpelvic1k_clinic.py 重新下載，不進版控
+data/raw/
+
+# 執行輸出（批次結果 CSV、圖表）——可由 batch_run.py 重跑產生，不進版控
+outputs/
+
+# 執行紀錄（下載/批次跑的一次性 log）——不進版控
+data/*.log
+
