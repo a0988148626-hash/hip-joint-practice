@@ -12,6 +12,13 @@ GitHub（public）：<https://github.com/a0988148626-hash/hip-joint-practice>
 （下載後用瀏覽器開啟）／[線上圖表版](https://claude.ai/artifact/D5piBU7i1ziGxPovff7h1W)
 （Claude artifact，private，僅限本人開啟）
 
+另外兩個姊妹專案（`spine_screw_practice`、`disc-herniation-practice`）的總結報告
+（這兩份是在這個 repo 之前做的，內容只涵蓋那兩個專案，不含這裡的髖臼結果）：
+[`clinical_value_report.html`](https://github.com/a0988148626-hash/spine_screw_practice/blob/main/reports/clinical_value_report.html)
+（下載後用瀏覽器開啟）／[線上圖表版](https://claude.ai/artifact/6GKndmb7xycSPwzeJzRCdV)
+（Claude artifact，private，僅限本人開啟）／中文版 [Claude Docs 報告](https://claude.ai/artifact/1cYdG1sqAXp6rwiXxzuwUZ)
+（private，僅限本人開啟）
+
 這是 `spine_screw_practice`（VerSe CT 椎體分割＋螺釘路徑規劃）、`disc-herniation-practice`
 （SPIDER MRI 椎間盤特徵＋突出分類）之後的第三個同系列練習專案，目標組織換成骨盆／髖臼，
 延續同樣的方法論與誠實記錄風格。
