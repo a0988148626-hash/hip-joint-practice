@@ -2,6 +2,14 @@
 
 CTPelvic1K CT 骨盆分割遮罩的髖臼方向幾何估計練習。僅供練習，不得用於臨床。
 
+GitHub（private，目前僅本人可見）：<https://github.com/a0988148626-hash/hip-joint-practice>
+（跟 `Spine_Screw_Practice`／`disc-herniation-practice` 不同，這個 repo 還沒有任何
+tagged release，所以也還沒有 Zenodo DOI 自動存檔——等累積到值得發一個版本再補。）
+
+含圖表的學習型文章：[`reports/results_explainer.html`](reports/results_explainer.html)
+（下載後用瀏覽器開啟）／[線上圖表版](https://claude.ai/artifact/D5piBU7i1ziGxPovff7h1W)
+（Claude artifact，private，僅限本人開啟）
+
 這是 `spine_screw_practice`（VerSe CT 椎體分割＋螺釘路徑規劃）、`disc-herniation-practice`
 （SPIDER MRI 椎間盤特徵＋突出分類）之後的第三個同系列練習專案，目標組織換成骨盆／髖臼，
 延續同樣的方法論與誠實記錄風格。

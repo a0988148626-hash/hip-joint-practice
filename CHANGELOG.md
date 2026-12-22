@@ -46,3 +46,12 @@ replacement for it.
   check: no acetabular-substructure ground truth exists in this
   dataset, so a purely geometric heuristic hits a ceiling. See README
   for the full honest account and literature citations.
+- Added `reports/results_explainer.html`, a learning-oriented write-up
+  with interactive charts of the real batch results (radius histogram,
+  inclination/anteversion histograms against literature bands, and the
+  wrong-sign/out-of-range/in-range breakdown), plus a schematic diagram
+  of the APP frame and cup-axis geometry. Same style as the
+  `spine_screw_practice` / `disc-herniation-practice` sister projects'
+  explainer articles.
+- Added `.github/workflows/tests.yml` (pytest on push/PR to `main`),
+  matching the sister projects' CI setup.

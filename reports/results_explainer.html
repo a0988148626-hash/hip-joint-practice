@@ -1,0 +1,485 @@
+<!-- layout: single-column long-form article; charts are full-width cards within it -->
+<meta charset="utf-8">
+<title>髖臼角度估計實驗</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="髖關節練習專案（hip_joint_practice）v1 的學習型文章與互動圖表：解釋 CTPelvic1K 骨盆 CT 分割遮罩上，如何用 ASIS/恥骨地標建立骨盆解剖平面（APP）、對髖骨做球面擬合估計髖臼、把球面開口方向投影成 inclination/anteversion 角度；記錄過程中抓到並修正的一個 APP 座標系程式 bug；用 117 例、234 側真實資料的直方圖呈現最終結果——髖臼半徑估計穩定可信，但角度估計的正負號有一半以上是錯的，跟文獻範圍比對幾乎落在隨機水準。圖表可以 hover 看數值，含球面擬合示意圖。">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+:root{
+  color-scheme: light;
+  --bg:#f9f9f9; --surface:#ffffff; --ink:#191919; --ink-2:#666666;
+  --line:#e7e7e7; --axis:#c2c2c2; --ring:rgba(11,11,11,0.10);
+  --series-1:#257de0; --series-1-wash:rgba(37,125,224,.12);
+  --series-2:#f47230;
+  --good:#0aac23; --warning:#fbb315; --critical:#dc3c3d;
+  --good-ink:#006c10;
+  --font-head:'Space Grotesk',sans-serif; --font-body:'Inter',sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --bg:#0b0b0b; --surface:#191919; --ink:#efefef; --ink-2:#9c9c9c;
+    --line:#303030; --axis:#474747; --ring:rgba(255,255,255,0.10);
+    --series-1:#338ced; --series-1-wash:rgba(51,140,237,.16);
+    --series-2:#e76624;
+    --good:#0aac23; --warning:#fbb315; --critical:#eb6263;
+    --good-ink:#53c556;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#0b0b0b; --surface:#191919; --ink:#efefef; --ink-2:#9c9c9c;
+  --line:#303030; --axis:#474747; --ring:rgba(255,255,255,0.10);
+  --series-1:#338ced; --series-1-wash:rgba(51,140,237,.16);
+  --series-2:#e76624;
+  --good:#0aac23; --warning:#fbb315; --critical:#eb6263;
+  --good-ink:#53c556;
+}
+
+*{box-sizing:border-box;}
+body{
+  margin:0; background:var(--bg); color:var(--ink); font-family:var(--font-body);
+  font-size:16px; line-height:1.7; -webkit-font-smoothing:antialiased;
+  padding-left:max(16px, env(safe-area-inset-left,0px));
+  padding-right:max(16px, env(safe-area-inset-right,0px));
+}
+.wrap{max-width:760px; margin:0 auto; padding-block:3rem 5rem;}
+
+h1,h2,h3{font-family:var(--font-head); font-weight:600; line-height:1.3; text-wrap:balance; color:var(--ink);}
+h1{font-size:clamp(1.7rem,5vw,2.4rem); font-weight:700; margin:0 0 .6rem;}
+h2{font-size:1.35rem; margin:3rem 0 1rem;}
+h3{font-size:1.05rem; margin:1.6rem 0 .6rem;}
+p{margin:0 0 1.1rem; max-width:65ch;}
+.lede{color:var(--ink-2); font-size:1.08rem; max-width:60ch;}
+strong{color:var(--ink); font-weight:600;}
+code{font-family:ui-monospace,monospace; font-size:.88em; background:var(--line); padding:.1em .35em; border-radius:4px;}
+.meta{display:flex; flex-wrap:wrap; gap:.5rem 1rem; font-size:.8rem; color:var(--ink-2); margin-bottom:2rem;}
+.pill{display:inline-block; padding:.2rem .6rem; border-radius:999px; border:1px solid var(--line); background:var(--surface);}
+
+.callout{background:var(--surface); border:1px solid var(--line); border-left:3px solid var(--series-1); border-radius:6px; padding:1.1rem 1.3rem; margin:1.4rem 0;}
+.callout.critical{border-left-color:var(--critical);}
+.callout.good{border-left-color:var(--good);}
+.callout p{margin:0; font-size:.95rem;}
+.callout p+p{margin-top:.6rem;}
+.callout h4{margin:0 0 .5rem; font-family:var(--font-head); font-size:.95rem;}
+
+.card{background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:1.4rem 1.5rem 1.2rem; margin:1.6rem 0;}
+.card-title{font-family:var(--font-head); font-size:.95rem; font-weight:600; margin:0 0 .2rem;}
+.card-sub{color:var(--ink-2); font-size:.82rem; margin:0 0 1rem;}
+
+.legend{display:flex; flex-wrap:wrap; gap:1.1rem; font-size:.78rem; color:var(--ink-2); margin:.6rem 0 0;}
+.legend .key{display:inline-flex; align-items:center; gap:.4rem;}
+.legend .swatch{width:10px; height:10px; border-radius:2px; flex:none;}
+.legend .line{width:14px; height:0; border-top:1.5px dashed var(--ink-2); flex:none;}
+
+svg.chart{width:100%; height:auto; overflow:visible; font-family:var(--font-body);}
+svg.chart text{fill:var(--ink-2);}
+.bar{cursor:pointer;}
+.bar:hover, .bar.hovered{filter:brightness(1.08);}
+.axis-line{stroke:var(--axis); stroke-width:1;}
+.grid-line{stroke:var(--line); stroke-width:1;}
+.ref-line{stroke:var(--ink-2); stroke-width:1.5; stroke-dasharray:6 4;}
+.band{fill:var(--good); opacity:.10;}
+
+.tooltip{
+  position:absolute; pointer-events:none; background:var(--ink); color:var(--bg);
+  font-size:.78rem; padding:.45rem .65rem; border-radius:6px; white-space:nowrap;
+  transform:translate(-50%,-100%); margin-top:-10px; opacity:0; transition:opacity .08s;
+  z-index:5; line-height:1.5;
+}
+.tooltip.show{opacity:1;}
+.tooltip b{font-weight:700;}
+
+.stat-row{display:flex; gap:1.2rem; flex-wrap:wrap; margin:1rem 0 0;}
+.stat{flex:1; min-width:120px;}
+.stat .v{font-family:var(--font-head); font-size:1.5rem; font-weight:700; line-height:1.1;}
+.stat .v.crit{color:var(--critical);}
+.stat .v.ok{color:var(--good-ink);}
+.stat .l{font-size:.78rem; color:var(--ink-2); margin-top:.2rem;}
+
+.steps{counter-reset:step; padding-left:0; list-style:none;}
+.steps li{position:relative; padding-left:2.2rem; margin-bottom:1rem;}
+.steps li::before{counter-increment:step; content:counter(step); position:absolute; left:0; top:0;
+  width:1.5rem; height:1.5rem; border-radius:50%; background:var(--line); color:var(--ink-2);
+  font-family:var(--font-head); font-size:.78rem; font-weight:600; display:flex; align-items:center; justify-content:center;}
+
+.diagram-wrap{display:flex; justify-content:center; margin:1.2rem 0;}
+.diagram-wrap svg{max-width:100%; height:auto;}
+
+footer{margin-top:3.5rem; padding-top:1.5rem; border-top:1px solid var(--line); font-size:.8rem; color:var(--ink-2);}
+a{color:var(--series-1);}
+</style>
+
+<div class="wrap">
+
+  <h1>髖臼角度估計實驗：一個練習、一個 bug、一次誠實的失敗</h1>
+  <p class="lede">用骨盆 CT 分割遮罩估計髖臼開口方向，練習「分割之後接幾何規劃」這條方法論，跟脊椎螺釘規劃練習是同一套思路。這篇文章帶你看方法怎麼設計、中途抓到什麼 bug，以及最後 117 例真實資料告訴我們什麼。</p>
+  <div class="meta">
+    <span class="pill">CTPelvic1K CLINIC / CLINIC-metal</span>
+    <span class="pill">117 例・234 側</span>
+    <span class="pill">教學練習，非臨床工具</span>
+  </div>
+
+  <h2>想回答的問題</h2>
+  <p>全髖關節置換手術（THA）術前規劃的核心工作之一，是量出病人原本髖臼的方向——醫學上用
+  <strong>inclination（外展角）</strong>跟<strong>anteversion（前傾角）</strong>兩個角度描述髖臼朝哪裡開口。
+  真實系統（例如 Stryker 的 MAKO）會把術前 CT 重建成 3D 模型，讓醫師在上面規劃植入物角度。
+  這篇練習想知道的是：<strong>只靠公開資料集既有的骨盆分割遮罩（沒有髖臼本身的標註），用純幾何方法能不能
+  重現這兩個角度？</strong></p>
+
+  <h2>方法：三個步驟</h2>
+  <ol class="steps">
+    <li><strong>建立骨盆解剖平面（APP）。</strong>先在左右髖骨遮罩上粗略定位兩個解剖地標——
+    髂前上棘（ASIS）跟恥骨結節——三點定義出一個病人自己的參考平面。角度一定要相對這個平面量，
+    不能直接用掃描機的座標系，因為病人在檢查台上躺的角度每次都不一樣。</li>
+    <li><strong>幫髖臼擬合一個球。</strong>髖臼本質上是髖骨上一個球窩狀的凹陷。在髖骨外側表面取一塊局部
+    範圍，做最小二乘球面擬合，找出球心與半徑。</li>
+    <li><strong>反推開口方向。</strong>這塊局部表面涵蓋了球的大部分，唯獨髖臼開口（股骨頭卡進去的地方）
+    沒有骨頭。所以「這些表面點的重心」會偏向骨頭比較多的那一側，重心指向球心、再往外延伸的方向，
+    就是開口方向的估計。把這個方向投影到 APP 座標系，換算成 inclination／anteversion 兩個角度。</li>
+  </ol>
+
+  <div class="card">
+    <p class="card-title">示意圖：APP 座標系與髖臼開口方向</p>
+    <p class="card-sub">簡化示意，非真實解剖比例——用來說明三個軸跟兩個角度怎麼定義，不是實際擬合結果</p>
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="APP 座標系與髖臼開口方向示意圖">
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0L10,5L0,10z" fill="var(--ink)"/>
+          </marker>
+        </defs>
+        <!-- APP triangle: ASIS_L, ASIS_R, pubic_mid -->
+        <polygon points="120,90 420,90 270,230" fill="var(--series-1)" opacity="0.08" stroke="var(--series-1)" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <circle cx="120" cy="90" r="5" fill="var(--ink)"/>
+        <text x="120" y="72" text-anchor="middle" font-size="13">ASIS 左</text>
+        <circle cx="420" cy="90" r="5" fill="var(--ink)"/>
+        <text x="420" y="72" text-anchor="middle" font-size="13">ASIS 右</text>
+        <circle cx="270" cy="230" r="5" fill="var(--ink)"/>
+        <text x="270" y="252" text-anchor="middle" font-size="13">恥骨中點</text>
+
+        <!-- axes from a centroid point -->
+        <circle cx="270" cy="150" r="3" fill="var(--ink-2)"/>
+        <line x1="270" y1="150" x2="400" y2="150" stroke="var(--ink)" stroke-width="2" marker-end="url(#arrow)"/>
+        <text x="408" y="154" font-size="13" font-weight="600">x 左右</text>
+        <line x1="270" y1="150" x2="270" y2="40" stroke="var(--ink)" stroke-width="2" marker-end="url(#arrow)"/>
+        <text x="270" y="30" text-anchor="middle" font-size="13" font-weight="600">y 頭尾</text>
+        <line x1="270" y1="150" x2="190" y2="195" stroke="var(--ink)" stroke-width="2" marker-end="url(#arrow)"/>
+        <text x="150" y="205" font-size="13" font-weight="600">n 前後</text>
+
+        <!-- acetabulum sphere cross-section on the right side -->
+        <circle cx="500" cy="230" r="55" fill="none" stroke="var(--series-2)" stroke-width="2"/>
+        <path d="M 537 272 A 55 55 0 0 0 537 188" fill="none" stroke="var(--bg)" stroke-width="4"/>
+        <line x1="500" y1="230" x2="565" y2="275" stroke="var(--series-2)" stroke-width="2.5" marker-end="url(#arrow)"/>
+        <text x="572" y="285" font-size="13" fill="var(--series-2)" font-weight="600">開口方向</text>
+        <path d="M 520 230 A 20 20 0 0 1 512 247" fill="none" stroke="var(--ink-2)" stroke-width="1.2"/>
+        <text x="528" y="255" font-size="11">inclination</text>
+        <path d="M 500 250 A 20 20 0 0 1 517 257" fill="none" stroke="var(--ink-2)" stroke-width="1.2"/>
+        <text x="505" y="278" font-size="11">anteversion</text>
+        <text x="500" y="310" text-anchor="middle" font-size="12" fill="var(--ink-2)">髖臼球面擬合（右髖）</text>
+      </svg>
+    </div>
+  </div>
+
+  <h2>跑完才抓到的一個真的 bug</h2>
+  <p>APP 座標系的三個軸（左右、頭尾、前後）必須是右手座標系，而且方向都要正確，角度才有意義。
+  第一次把 117 例全部跑完後，兩個角度都明顯偏離文獻範圍，且變異極大。追查後發現
+  <code>anterior_pelvic_plane()</code> 這個函式建立座標系時，外積（cross product）的順序寫反了：
+  算出來的「頭尾軸」其實指向尾側；程式原本有一段「檢查方向、發現不對就翻轉」的修正邏輯，
+  但翻轉頭尾軸之後，又用翻轉後的頭尾軸重新推導「前後軸」，這一步不小心把本來已經修正成指向前方的
+  前後軸又悄悄翻回指向後方——兩次翻轉疊加，函式乍看有做防呆檢查，實際上前後方向整個是反的。</p>
+  <p>修了這個 bug、加上一個鎖定正確方向的迴歸測試之後重新整批跑一次，anteversion 的平均值從負的
+  變成正的（方向對了），但 inclination 的平均值<strong>仍然是負的</strong>——這代表還有事情沒解決，
+  詳見下面的真實結果。</p>
+
+  <h2>117 例真實資料的結果</h2>
+
+  <div class="card">
+    <p class="card-title">髖臼半徑估計——穩定、合理</p>
+    <p class="card-sub">234 側，球面擬合半徑分布；灰色虛線是估計值集中的中位數</p>
+    <svg class="chart" id="chart-radius" viewBox="0 0 680 260"></svg>
+    <div class="legend">
+      <span class="key"><span class="swatch" style="background:var(--series-1)"></span>髖臼半徑 (mm)</span>
+      <span class="key"><span class="line"></span>中位數</span>
+    </div>
+  </div>
+
+  <div class="callout good">
+    <h4>這部分方法站得住腳</h4>
+    <p>半徑估計集中在 21-22mm（std 僅約 1mm），234 側幾乎都落在同一個窄範圍——球面擬合的數學邏輯
+    本身是對的，也在合成測試資料上驗證過。真實資料上這麼穩定，代表擷取到的局部表面確實穩定對應到
+    一個真實存在、大小一致的凹陷（雖然比文獻常引用的髖臼半徑 25-28mm 略小）。</p>
+  </div>
+
+  <div class="card">
+    <p class="card-title">inclination（外展角）——正負號過半是錯的</p>
+    <p class="card-sub">綠色範圍是文獻引用的原生髖臼範圍（31°-46°）；虛線是 0°</p>
+    <svg class="chart" id="chart-incl" viewBox="0 0 680 260"></svg>
+    <div class="legend">
+      <span class="key"><span class="swatch" style="background:var(--series-1)"></span>app_inclination_deg</span>
+      <span class="key"><span class="swatch" style="background:var(--good);opacity:.3"></span>文獻範圍 31°-46°</span>
+      <span class="key"><span class="line"></span>0°</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <p class="card-title">anteversion（前傾角）——方向對了一些，但仍接近隨機</p>
+    <p class="card-sub">綠色範圍是文獻引用的原生髖臼範圍（14°-31°）；虛線是 0°</p>
+    <svg class="chart" id="chart-ante" viewBox="0 0 680 260"></svg>
+    <div class="legend">
+      <span class="key"><span class="swatch" style="background:var(--series-1)"></span>app_anteversion_deg</span>
+      <span class="key"><span class="swatch" style="background:var(--good);opacity:.3"></span>文獻範圍 14°-31°</span>
+      <span class="key"><span class="line"></span>0°</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <p class="card-title">兩個角度各自落在哪一類</p>
+    <p class="card-sub">234 側分成三類：正負號就錯、正負號對但不在文獻窄範圍內、落在文獻範圍內</p>
+    <svg class="chart" id="chart-status" viewBox="0 0 680 200"></svg>
+    <div class="legend">
+      <span class="key"><span class="swatch" style="background:var(--critical)"></span>正負號錯誤</span>
+      <span class="key"><span class="swatch" style="background:var(--warning)"></span>正負號對，範圍外</span>
+      <span class="key"><span class="swatch" style="background:var(--good)"></span>落在文獻範圍內</span>
+    </div>
+    <div class="stat-row" id="status-stats"></div>
+  </div>
+
+  <h2>這代表什麼</h2>
+  <p><strong>髖臼半徑估計可信，開口方向估計不可信。</strong>球面擬合邏輯用合成資料驗證過是對的，
+  真實資料上也穩定收斂——問題不在這段數學，而在「用點雲重心反推開口方向」這個假設，在真實、不規則
+  的骨頭表面上不夠穩健：局部表面只要稍微偏離「乾淨球面缺一角」的理想形狀，反推出來的方向就可能整個
+  偏掉。</p>
+  <p>這跟 <code>spine_screw_practice</code> 練習放棄椎弓根安全角度比對是同一類問題：
+  CTPelvic1K 的標註只到「整塊髖骨」，沒有髖臼邊緣本身的標註，<strong>沒有金標準可以拿來對答案</strong>。
+  想做出可信的方向估計，下一步需要的是真正的髖臼邊緣標註（手動標註或訓練專用分割模型），而不是
+  繼續調整幾何近似的參數——跟 spine 專案最後的結論完全一致：純幾何方法在沒有子結構標註的情況下，
+  就是會撞到這個天花板。</p>
+
+  <footer>
+    <p>資料來源：CTPelvic1K CLINIC／CLINIC-metal 子集（Zenodo 10.5281/zenodo.4588403，CC BY 4.0）。
+    文獻引用範圍：原生髖臼外展角 31°-46°、前傾角 14°-31°（一般 CT 資料的 90% 範圍研究）。
+    完整程式碼與誠實記錄見 <code>hip_joint_practice</code> repo 的 README／CHANGELOG。</p>
+  </footer>
+
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  var tooltip = document.getElementById('tooltip');
+  function showTip(evt, html){
+    tooltip.innerHTML = '';
+    var parts = Array.isArray(html) ? html : [html];
+    parts.forEach(function(p, i){
+      if (i>0) tooltip.appendChild(document.createElement('br'));
+      tooltip.appendChild(document.createTextNode(p));
+    });
+    tooltip.classList.add('show');
+    moveTip(evt);
+  }
+  function moveTip(evt){
+    tooltip.style.left = evt.pageX + 'px';
+    tooltip.style.top = evt.pageY + 'px';
+  }
+  function hideTip(){ tooltip.classList.remove('show'); }
+
+  function svgEl(tag, attrs){
+    var el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    for (var k in attrs) el.setAttribute(k, attrs[k]);
+    return el;
+  }
+
+  function mean(arr){ return arr.reduce(function(a,b){return a+b;},0)/arr.length; }
+  function median(arr){
+    var s = arr.slice().sort(function(a,b){return a-b;});
+    var mid = Math.floor(s.length/2);
+    return s.length%2 ? s[mid] : (s[mid-1]+s[mid])/2;
+  }
+
+  // ---- histogram renderer ----
+  // values: number[]; opts: {domain:[min,max], bins:int, bandRange:[a,b]|null, zeroLine:bool, unit:string}
+  function renderHistogram(svgId, values, opts){
+    var svg = document.getElementById(svgId);
+    var W = 680, H = 260;
+    var margin = {top: 14, right: 16, bottom: 34, left: 40};
+    var plotW = W - margin.left - margin.right;
+    var plotH = H - margin.top - margin.bottom;
+
+    var domain = opts.domain;
+    var nBins = opts.bins || 20;
+    var binWidth = (domain[1]-domain[0]) / nBins;
+    var counts = new Array(nBins).fill(0);
+    values.forEach(function(v){
+      var idx = Math.floor((v - domain[0]) / binWidth);
+      if (idx < 0) idx = 0;
+      if (idx >= nBins) idx = nBins-1;
+      counts[idx]++;
+    });
+    var maxCount = Math.max.apply(null, counts);
+    var niceMax = Math.ceil(maxCount/5)*5;
+
+    function xScale(v){ return margin.left + (v - domain[0])/(domain[1]-domain[0]) * plotW; }
+    function yScale(c){ return margin.top + plotH - (c/niceMax)*plotH; }
+
+    // grid + y axis ticks
+    var ticks = 4;
+    for (var t=0; t<=ticks; t++){
+      var val = Math.round(niceMax * t / ticks);
+      var y = yScale(val);
+      svg.appendChild(svgEl('line', {x1:margin.left, x2:margin.left+plotW, y1:y, y2:y, class:'grid-line'}));
+      var lbl = svgEl('text', {x:margin.left-8, y:y+4, 'text-anchor':'end', 'font-size':11});
+      lbl.textContent = val;
+      svg.appendChild(lbl);
+    }
+
+    // literature band (behind bars)
+    if (opts.bandRange){
+      var bx1 = xScale(opts.bandRange[0]), bx2 = xScale(opts.bandRange[1]);
+      svg.appendChild(svgEl('rect', {x:bx1, y:margin.top, width:(bx2-bx1), height:plotH, class:'band'}));
+    }
+
+    // zero line
+    if (opts.zeroLine && domain[0] < 0 && domain[1] > 0){
+      var zx = xScale(0);
+      svg.appendChild(svgEl('line', {x1:zx, x2:zx, y1:margin.top, y2:margin.top+plotH, class:'ref-line'}));
+      var zlbl = svgEl('text', {x:zx, y:margin.top-4, 'text-anchor':'middle', 'font-size':11, 'font-weight':600});
+      zlbl.textContent = '0°';
+      svg.appendChild(zlbl);
+    }
+
+    // bars
+    var gap = 1.5;
+    counts.forEach(function(c, i){
+      if (c === 0) return;
+      var x0 = margin.left + i*plotW/nBins;
+      var barW = plotW/nBins - gap;
+      var y0 = yScale(c);
+      var h = margin.top + plotH - y0;
+      var rect = svgEl('rect', {
+        x:x0, y:y0, width: Math.max(barW,1), height:h, rx:2,
+        fill: 'var(--series-1)', class:'bar'
+      });
+      var binLo = (domain[0] + i*binWidth);
+      var binHi = binLo + binWidth;
+      rect.addEventListener('pointerenter', function(e){
+        showTip(e, [binLo.toFixed(0)+'° ~ '+binHi.toFixed(0)+'°', '<b>'+c+'</b> 側']);
+        rect.classList.add('hovered');
+      });
+      rect.addEventListener('pointermove', moveTip);
+      rect.addEventListener('pointerleave', function(){ hideTip(); rect.classList.remove('hovered'); });
+      svg.appendChild(rect);
+    });
+
+    // median marker
+    var med = median(values);
+    var mx = xScale(med);
+    svg.appendChild(svgEl('line', {x1:mx, x2:mx, y1:margin.top, y2:margin.top+plotH, class:'ref-line', stroke:'var(--ink-2)'}));
+
+    // x axis
+    svg.appendChild(svgEl('line', {x1:margin.left, x2:margin.left+plotW, y1:margin.top+plotH, y2:margin.top+plotH, class:'axis-line'}));
+    var nXTicks = 6;
+    for (var xt=0; xt<=nXTicks; xt++){
+      var xv = domain[0] + (domain[1]-domain[0])*xt/nXTicks;
+      var xx = xScale(xv);
+      var xlbl = svgEl('text', {x:xx, y:margin.top+plotH+18, 'text-anchor':'middle', 'font-size':11});
+      xlbl.textContent = Math.round(xv) + (opts.unit||'');
+      svg.appendChild(xlbl);
+    }
+  }
+
+  // ---- grouped status bar chart ----
+  function renderStatusChart(svgId, groups){
+    // groups: [{name, wrong, outOfRange, inRange}]
+    var svg = document.getElementById(svgId);
+    var W = 680, H = 200;
+    var margin = {top: 10, right: 16, bottom: 28, left: 120};
+    var plotW = W - margin.left - margin.right;
+    var plotH = H - margin.top - margin.bottom;
+    var barH = 30, gapY = 26;
+
+    groups.forEach(function(g, gi){
+      var total = g.wrong + g.outOfRange + g.inRange;
+      var y = margin.top + gi*(barH+gapY);
+      var label = svgEl('text', {x:margin.left-12, y:y+barH/2+4, 'text-anchor':'end', 'font-size':13, 'font-weight':600});
+      label.textContent = g.name;
+      svg.appendChild(label);
+
+      var segs = [
+        {key:'正負號錯誤', val:g.wrong, color:'var(--critical)'},
+        {key:'正負號對，範圍外', val:g.outOfRange, color:'var(--warning)'},
+        {key:'落在文獻範圍內', val:g.inRange, color:'var(--good)'}
+      ];
+      var x = margin.left;
+      segs.forEach(function(s){
+        var w = (s.val/total) * plotW;
+        if (w <= 0) return;
+        var rect = svgEl('rect', {x:x, y:y, width:Math.max(w-2,0), height:barH, rx:3, fill:s.color, class:'bar'});
+        var pct = (s.val/total*100);
+        rect.addEventListener('pointerenter', function(e){
+          showTip(e, [g.name, s.key+': <b>'+pct.toFixed(1)+'%</b> ('+s.val+' 側)']);
+        });
+        rect.addEventListener('pointermove', moveTip);
+        rect.addEventListener('pointerleave', hideTip);
+        svg.appendChild(rect);
+        if (w > 36){
+          var txt = svgEl('text', {x:x+w/2, y:y+barH/2+4, 'text-anchor':'middle', 'font-size':11, fill:'#ffffff', 'font-weight':600});
+          txt.textContent = pct.toFixed(0)+'%';
+          svg.appendChild(txt);
+        }
+        x += w;
+      });
+    });
+  }
+
+  fetch('hip_results.json').then(function(r){ return r.json(); }).then(function(data){
+    var radius = data.map(function(d){ return d.cup_radius_mm; });
+    var incl = data.map(function(d){ return d.app_inclination_deg; });
+    var ante = data.map(function(d){ return d.app_anteversion_deg; });
+
+    renderHistogram('chart-radius', radius, {domain:[16,28], bins:24, unit:'mm'});
+    renderHistogram('chart-incl', incl, {domain:[-100,100], bins:24, bandRange:[31,46], zeroLine:true, unit:'°'});
+    renderHistogram('chart-ante', ante, {domain:[-90,90], bins:24, bandRange:[14,31], zeroLine:true, unit:'°'});
+
+    function classify(values, lo, hi){
+      var wrong=0, outOfRange=0, inRange=0;
+      values.forEach(function(v){
+        if (v < 0) wrong++;
+        else if (v >= lo && v <= hi) inRange++;
+        else outOfRange++;
+      });
+      return {wrong:wrong, outOfRange:outOfRange, inRange:inRange};
+    }
+    var inclStats = classify(incl, 31, 46);
+    var anteStats = classify(ante, 14, 31);
+    renderStatusChart('chart-status', [
+      Object.assign({name:'inclination'}, inclStats),
+      Object.assign({name:'anteversion'}, anteStats)
+    ]);
+
+    var statDiv = document.getElementById('status-stats');
+    function stat(value, label, cls){
+      var d = document.createElement('div');
+      d.className = 'stat';
+      var v = document.createElement('div'); v.className = 'v ' + (cls||''); v.textContent = value;
+      var l = document.createElement('div'); l.className = 'l'; l.textContent = label;
+      d.appendChild(v); d.appendChild(l);
+      return d;
+    }
+    statDiv.appendChild(stat((inclStats.wrong/incl.length*100).toFixed(1)+'%', 'inclination 正負號錯誤', 'crit'));
+    statDiv.appendChild(stat((inclStats.inRange/incl.length*100).toFixed(1)+'%', 'inclination 落在文獻範圍', 'ok'));
+    statDiv.appendChild(stat((anteStats.wrong/ante.length*100).toFixed(1)+'%', 'anteversion 正負號錯誤', 'crit'));
+    statDiv.appendChild(stat((anteStats.inRange/ante.length*100).toFixed(1)+'%', 'anteversion 落在文獻範圍', 'ok'));
+  }).catch(function(err){
+    document.querySelectorAll('svg.chart').forEach(function(svg){
+      var t = svgEl('text', {x:20, y:30, 'font-size':13});
+      t.textContent = '資料載入失敗：' + err;
+      svg.appendChild(t);
+    });
+  });
+})();
+</script>
