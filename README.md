@@ -2,9 +2,11 @@
 
 CTPelvic1K CT 骨盆分割遮罩的髖臼方向幾何估計練習。僅供練習，不得用於臨床。
 
-GitHub（private，目前僅本人可見）：<https://github.com/a0988148626-hash/hip-joint-practice>
-（跟 `Spine_Screw_Practice`／`disc-herniation-practice` 不同，這個 repo 還沒有任何
-tagged release，所以也還沒有 Zenodo DOI 自動存檔——等累積到值得發一個版本再補。）
+GitHub（public）：<https://github.com/a0988148626-hash/hip-joint-practice>
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25531593.svg)](https://doi.org/10.5281/zenodo.25531593)
+（每個 GitHub release 都會由 Zenodo 自動存檔並各自分配一個 DOI；上面這個徽章永遠
+指向最新的 release，見 `CHANGELOG.md`／Releases 頁面的版本歷史。）
 
 含圖表的學習型文章：[`reports/results_explainer.html`](reports/results_explainer.html)
 （下載後用瀏覽器開啟）／[線上圖表版](https://claude.ai/artifact/D5piBU7i1ziGxPovff7h1W)
