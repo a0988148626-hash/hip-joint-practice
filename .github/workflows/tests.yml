@@ -1,0 +1,25 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        # requirements.txt 全部是輕量套件（沒有 spine/disc 專案那種需要另外
+        # 用 requirements-dev.txt 排除的重量級選用依賴），直接安裝即可。
+        run: pip install -r requirements.txt
+
+      - name: Run tests
+        run: pytest tests/ -v
