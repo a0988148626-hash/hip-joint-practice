@@ -55,3 +55,12 @@ replacement for it.
   explainer articles.
 - Added `.github/workflows/tests.yml` (pytest on push/PR to `main`),
   matching the sister projects' CI setup.
+- Added `CONTRIBUTING.md`.
+- Added a JOSS submission draft (`paper/paper.md`, `paper/paper.bib`),
+  scoped honestly as a documented negative result (see README's "誠實評估"
+  section) rather than a working clinical measurement: the acetabular
+  radius estimate is stable, but the inclination/anteversion angle
+  estimates are not reliable, and the paper says so directly rather than
+  downplaying it. Same six-months-of-public-history blocker applies
+  before actual submission is possible, same as the other projects in
+  this series.
