@@ -64,3 +64,13 @@ replacement for it.
   downplaying it. Same six-months-of-public-history blocker applies
   before actual submission is possible, same as the other projects in
   this series.
+- Fixed a real bug in `reports/results_explainer.html`: it called
+  `fetch('hip_results.json')`, but that JSON file had never been
+  committed, so all four charts silently failed to render for anyone
+  who downloaded the file and opened it directly in a browser, exactly
+  as the README instructs. Found while preparing a consolidated report
+  across all four sister projects; reproduced and verified the fix with
+  a real `file://` load, not just by reading the code. Fixed by
+  embedding the same dataset inline as a JS variable, matching the
+  pattern already used correctly in `spine_screw_practice` /
+  `disc-herniation-practice`.
