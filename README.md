@@ -6,7 +6,9 @@ GitHub（public）：<https://github.com/a0988148626-hash/hip-joint-practice>
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25531593.svg)](https://doi.org/10.5281/zenodo.25531593)
 （每個 GitHub release 都會由 Zenodo 自動存檔並各自分配一個 DOI；上面這個徽章永遠
-指向最新的 release，見 `CHANGELOG.md`／Releases 頁面的版本歷史。）
+指向最新的 release，見 `CHANGELOG.md`／Releases 頁面的版本歷史。這個 repo 也有一份
+JOSS 投稿草稿，見 `paper/paper.md`——但先說清楚：這份草稿誠實定位成一個負面結果
+記錄，不是宣稱方法可用，見下方「誠實評估」一節。）
 
 含圖表的學習型文章：[`reports/results_explainer.html`](reports/results_explainer.html)
 （下載後用瀏覽器開啟）／[線上圖表版](https://claude.ai/artifact/D5piBU7i1ziGxPovff7h1W)
